@@ -1,0 +1,586 @@
+/* ============================================================
+   Hochzeit Verena & Ben – Bildergalerie
+   Minimalistisches Schwarz-Weiß-Design mit grauen
+   Sonnenblumen-Akzenten
+   ============================================================ */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f4;
+  --surface-2: #ececeb;
+  --border: #e2e2e0;
+  --text: #1f1f1f;
+  --text-soft: #6b6b6b;
+  --text-faint: #9a9a9a;
+  --accent: #2b2b2b;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--bg);
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------------- Header ---------------- */
+
+.site-header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 3.5rem 1.5rem 2.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-sunflower {
+  position: absolute;
+  top: -18px;
+  width: 130px;
+  opacity: 0.12;
+  filter: grayscale(1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.header-sunflower.left {
+  left: -24px;
+  transform: rotate(-12deg);
+}
+
+.header-sunflower.right {
+  right: -24px;
+  transform: rotate(14deg) scaleX(-1);
+}
+
+.site-header h1 {
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-wrap: balance;
+}
+
+.site-header .subtitle {
+  margin-top: 0.35rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.site-header .intro {
+  margin: 1.4rem auto 0;
+  max-width: 620px;
+  color: var(--text-soft);
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+
+/* ---------------- Main ---------------- */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+/* ---------------- Toolbar ---------------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.toolbar .search {
+  flex: 1 1 220px;
+  position: relative;
+}
+
+.toolbar .search input {
+  width: 100%;
+  padding: 0.7rem 0.9rem 0.7rem 2.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.toolbar .search input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.toolbar .search::before {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%);
+  border: 2px solid var(--text-faint);
+  border-radius: 50%;
+  box-shadow: 8px 8px 0 -6px var(--text-faint);
+}
+
+.toolbar select {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: opacity 0.15s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+  font-weight: 500;
+}
+
+.btn-ghost:hover {
+  background: var(--surface);
+  opacity: 1;
+}
+
+/* ---------------- Folder grid ---------------- */
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.folder-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 1.3rem 1.2rem;
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.folder-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.folder-card .icon {
+  display: block;
+  margin-bottom: 0.5rem;
+  line-height: 0;
+  color: var(--text-soft);
+}
+
+.folder-card .name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.folder-card .count {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+/* ---------------- Gallery ---------------- */
+
+.folder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.folder-head h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.folder-head .count {
+  color: var(--text-faint);
+  font-size: 0.95rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+.gallery-grid .thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: none;
+  padding: 0;
+}
+
+.gallery-grid .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.gallery-grid .thumb:hover img {
+  transform: scale(1.06);
+}
+
+/* ---------------- Upload / Dropzone ---------------- */
+
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--text-soft);
+  margin-bottom: 1.75rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.dropzone strong {
+  color: var(--text);
+}
+
+.dropzone .or {
+  display: block;
+  margin: 0.6rem 0;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.progress {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.progress-bar > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+/* ---------------- Empty / status states ---------------- */
+
+.status {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-faint);
+}
+
+.status.error {
+  color: #a33;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--surface-2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------- Modal (folder create) ---------------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 380px;
+  padding: 1.6rem;
+}
+
+.modal h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.modal label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin-bottom: 0.35rem;
+}
+
+.modal input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.modal input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.modal .hint {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  margin-top: 0.4rem;
+}
+
+.modal .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+/* ---------------- Lightbox ---------------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 15, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 82vh;
+  border-radius: 6px;
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox .lb-btn {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #fff;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.lightbox .lb-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox .lb-close {
+  top: 1.1rem;
+  right: 1.1rem;
+}
+
+.lightbox .lb-prev {
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox .lb-next {
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox .lb-bar {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #eee;
+  font-size: 0.85rem;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+}
+
+.lightbox .lb-download {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+}
+
+.lightbox .lb-download:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------------- Footer ---------------- */
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.footer-sunflower {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  opacity: 0.1;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+/* ---------------- Config warning ---------------- */
+
+.config-warning {
+  max-width: 620px;
+  margin: 2rem auto;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid #e6d9a8;
+  background: #fbf7e8;
+  border-radius: var(--radius);
+  color: #6b5d23;
+  font-size: 0.92rem;
+}
+
+.config-warning h3 {
+  margin-bottom: 0.5rem;
+  color: #5a4d16;
+}
+
+.config-warning code {
+  background: #efe6c4;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 520px) {
+  .site-header {
+    padding: 2.5rem 1rem 2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+
+  .toolbar .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
